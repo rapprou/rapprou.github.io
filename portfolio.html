@@ -75,21 +75,25 @@
   nav a { color: var(--muted); font-size: 14px; }
   nav a:hover { color: var(--accent); text-decoration: none; }
   nav .btn { font-size: 12px; padding: 7px 14px; }
+  @media (max-width: 640px) { nav a:not(.btn) { display: none; } }
 
   /* ---------- Hero ---------- */
   .hero { padding: 70px 0 60px; }
   .hero .wrap { max-width: 1200px; }
   .hero-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
-  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .hero-grid > * { min-width: 0; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
   .pill {
     display: inline-flex; align-items: center; gap: 10px;
     border: 1px solid var(--rule); background: var(--surface);
     border-radius: 999px; padding: 9px 16px;
     font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
   }
+  .pill { max-width: 100%; line-height: 1.5; }
+  .pill::before { flex: 0 0 8px; }
   .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE80; }
   .titre-pro { margin-top: 26px; color: var(--muted); font-size: 13px; }
-  .hero h1 { margin-top: 14px; font-size: clamp(36px, 5.6vw, 62px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+  .hero h1 { margin-top: 14px; font-size: clamp(30px, 5.6vw, 62px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p.lede { margin-top: 24px; max-width: 560px; color: var(--muted); font-size: 16px; line-height: 1.7; }
   .hero p.lede strong { color: var(--text); }
@@ -186,6 +190,7 @@
   .decision-item { padding: 16px 0; border-top: 1px solid var(--rule); }
   .decision-item:first-child { border-top: none; }
   .decision-item .lead { color: var(--text); font-weight: 600; font-size: 14.5px; }
+  .decision-item .detail { overflow-wrap: anywhere; }
   .decision-item .detail { color: var(--muted); font-size: 14px; margin-top: 4px; line-height: 1.65; }
 
   /* ---------- Window frame (code / terminal) ---------- */
@@ -319,6 +324,19 @@
   }
 
   /* ---------- À propos ---------- */
+  .about-grid { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
+  .about-photo {
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); display: block; }
+  .about-photo .ph { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-align: center; padding: 20px; }
   .about h2 { max-width: 720px; font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
   .about p { max-width: 640px; color: var(--muted); font-size: 15.5px; line-height: 1.75; margin-top: 16px; }
   .about p strong { color: var(--text); }
@@ -691,7 +709,8 @@ elif resp.status_code == <span class="c-accent">429</span>:
 </section>
 
 <section id="apropos" class="about">
-  <div class="wrap">
+  <div class="wrap about-grid">
+    <div class="about-text">
     <div class="eyebrow">à propos</div>
     <h2>Développeur Python et JavaScript, avec un vrai métier derrière mes outils.</h2>
     <p>Titulaire du Titre Pro Développeur Web et Web Mobile, je développe en Python (FastAPI) et en JavaScript :
@@ -701,6 +720,9 @@ elif resp.status_code == <span class="c-accent">429</span>:
     logs, configuration par variables d'environnement et <strong>tests automatisés</strong>.</p>
     <p>Je cherche maintenant <strong>un CDI ou une alternance à Montpellier</strong>, pour travailler en équipe sur un
     produit, apprendre auprès de développeurs plus expérimentés et progresser sur du code de production.</p>
+    </div>
+    <!-- Photo : remplacer le <div class="ph"> par <img src="assets/ta-photo.jpg" alt="Portrait de Juan Roussille"> (passée en noir et blanc par le CSS). -->
+    <div class="about-photo"><div class="ph">Photo à venir<br>(noir et blanc)</div></div>
   </div>
 </section>
 
