@@ -318,6 +318,11 @@
     border-radius: 3px;
   }
 
+  /* ---------- À propos ---------- */
+  .about h2 { max-width: 720px; font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+  .about p { max-width: 640px; color: var(--muted); font-size: 15.5px; line-height: 1.75; margin-top: 16px; }
+  .about p strong { color: var(--text); }
+
   /* ---------- Footer ---------- */
   footer { padding: 46px 0 60px; text-align: center; }
   footer p { color: var(--muted); font-size: 14px; }
@@ -338,6 +343,7 @@
       <a href="#projets">Projets</a>
       <a href="#competences">Compétences</a>
       <a href="#methode">Méthode</a>
+      <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
       <a class="btn" href="mailto:ja.roussille@gmail.com">Me contacter</a>
     </nav>
@@ -602,20 +608,6 @@ elif resp.status_code == <span class="c-accent">429</span>:
         <span class="status">Client</span>
         <div class="laptop">
           <div class="laptop-bezel">
-            <img src="assets/adoptavie.png" alt="Capture d'écran du site adoptavie.fr">
-          </div>
-          <div class="laptop-hinge"></div>
-          <div class="laptop-base"></div>
-        </div>
-        <h3>adoptavie.fr</h3>
-        <p class="desc">Sécurisation et refonte d'un site WordPress pour une association.</p>
-        <div class="stack-tags"><span>WordPress</span></div>
-      </article>
-
-      <article class="card">
-        <span class="status">Client</span>
-        <div class="laptop">
-          <div class="laptop-bezel">
             <img src="assets/optica_jassir.jpg" alt="Capture d'écran du site Optique Jassir">
           </div>
           <div class="laptop-hinge"></div>
@@ -695,6 +687,20 @@ elif resp.status_code == <span class="c-accent">429</span>:
     <div class="tool-row">
       <span>VS Code</span><span>Copilot</span><span>Cursor</span>
     </div>
+  </div>
+</section>
+
+<section id="apropos" class="about">
+  <div class="wrap">
+    <div class="eyebrow">à propos</div>
+    <h2>Développeur Python et JavaScript, avec un vrai métier derrière mes outils.</h2>
+    <p>Titulaire du Titre Pro Développeur Web et Web Mobile, je développe en Python (FastAPI) et en JavaScript :
+    du script d'automatisation à l'application web complète, avec API REST.</p>
+    <p>Je vends en parallèle sur Amazon Europe (compte Seller Central Pro) et sur eBay. Mes outils répondent à des
+    besoins réels de ce métier, ce qui m'oblige à les livrer fiables et maintenables seul : gestion d'erreurs,
+    logs, configuration par variables d'environnement et <strong>tests automatisés</strong>.</p>
+    <p>Je cherche maintenant <strong>un CDI ou une alternance à Montpellier</strong>, pour travailler en équipe sur un
+    produit, apprendre auprès de développeurs plus expérimentés et progresser sur du code de production.</p>
   </div>
 </section>
 
