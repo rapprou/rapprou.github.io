@@ -1,30 +1,22 @@
-<!--
-  Pour ajouter un projet :
-  1. Copier un bloc <article class="project"> ... </article> entier
-     (section "Projets", juste avant </section>).
-  2. Changer le titre, le texte (problème / ce que j'ai fait / stack / lien)
-     et les trois libellés du schéma SVG (entrée, traitement, résultat).
-  3. Si pas de lien à montrer, supprimer la balise <a class="project-link">.
-  Pour un projet client (sans schéma), copier plutôt un bloc
-  <article class="project-small"> dans <div class="projects-small">.
--->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Juan Roussille, développeur à Montpellier — outils d'automatisation et systèmes sur mesure : Python, n8n, API, extensions.">
-<title>Juan Roussille — Développeur, automatisation & systèmes sur mesure</title>
+<title>Juan Roussille — Développeur Python & IA générative</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
   :root {
-    --brume: #EEF0ED;
-    --coquille: #E4E6E0;
-    --trait: #D2D5CE;
-    --encre: #1B2027;
-    --ardoise: #5B6470;
-    --prune: #6E3B4C;
+    --bg: #11141B;
+    --surface: #191D27;
+    --surface-hi: #212636;
+    --text: #E9E7DE;
+    --muted: #8D93A3;
+    --accent: #D9A441;
+    --accent-soft: #4B4325;
+    --sage: #7C9885;
+    --rule: #2A2F3D;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,107 +24,166 @@
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--brume);
-    color: var(--encre);
-    font-family: 'Archivo', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
 
-  a { color: var(--prune); text-decoration: underline; text-decoration-color: var(--trait); text-underline-offset: 3px; }
-  a:hover { text-decoration-color: var(--prune); }
-  a:focus-visible, button:focus-visible, .btn:focus-visible {
-    outline: 2px solid var(--prune);
-    outline-offset: 3px;
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
   }
-
-  h1, h2, h3 { font-weight: 700; color: var(--encre); line-height: 1.25; }
-
-  p { max-width: 62ch; }
 
   /* ---------- Header ---------- */
-  header { padding: 56px 0 48px; }
-  .identity { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .identity img {
-    width: 84px;
-    height: 84px;
-    object-fit: cover;
-    border: 1px solid var(--trait);
+  header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
   }
-  .identity h1 { font-size: 26px; }
-  .titre-pro { color: var(--ardoise); font-size: 13px; margin-top: 4px; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-size: 15px; color: var(--muted); }
+  .brand strong { color: var(--text); }
+  nav a {
+    color: var(--muted);
+    margin-left: 22px;
+    font-size: 14px;
+  }
+  nav a:hover { color: var(--accent); text-decoration: none; }
 
-  .lede { margin-top: 26px; font-size: 18px; max-width: 46ch; }
-
-  .header-links { margin-top: 28px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  /* ---------- Hero ---------- */
+  .hero { padding: 90px 0 70px; }
+  .prompt-line {
+    color: var(--sage);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .prompt-line::before { content: "$ "; color: var(--muted); }
+  .hero h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.12;
+    max-width: 720px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p.lede {
+    margin-top: 22px;
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+  }
+  .hero-top { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .avatar { width: 96px; height: 96px; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); }
+  .titre-pro { margin-top: 8px; color: var(--muted); font-size: 13px; font-family: system-ui, -apple-system, sans-serif; }
+  .hero .links { margin-top: 30px; display: flex; gap: 18px; flex-wrap: wrap; }
   .btn {
     display: inline-block;
-    border: 1px solid var(--prune);
-    color: var(--prune);
-    padding: 9px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 10px 18px;
+    font-size: 13px;
+    border-radius: 3px;
+    transition: background .15s ease, color .15s ease;
   }
-  .btn:hover { background: var(--prune); color: var(--brume); }
-  .header-links a.plain { font-size: 14px; }
+  .btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+  .btn.ghost { border-color: var(--rule); color: var(--muted); }
+  .btn.ghost:hover { border-color: var(--muted); background: transparent; color: var(--text); }
 
   /* ---------- Section shell ---------- */
-  main section, footer { padding: 48px 0; border-top: 1px solid var(--trait); }
-  section h2, footer h2 { font-size: 22px; margin-bottom: 30px; }
+  section { padding: 64px 0; border-top: 1px solid var(--rule); }
+  .eyebrow {
+    font-size: 12px;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 10px;
+  }
+  section h2 { font-size: 26px; margin-bottom: 34px; }
+
+  /* ---------- Changelog (journey) ---------- */
+  .commit {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .commit:last-child { border-bottom: none; }
+  .commit .hash { color: var(--sage); font-size: 13px; }
+  .commit .msg { font-family: system-ui, -apple-system, sans-serif; color: var(--text); font-size: 15px; }
+  .commit .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
 
   /* ---------- Projects ---------- */
-  .project { padding: 36px 0; border-top: 1px solid var(--trait); }
-  .project:first-of-type { border-top: none; padding-top: 0; }
-  .project-body { display: flex; gap: 32px; align-items: flex-start; }
-  .project-text { flex: 1 1 auto; min-width: 0; }
-  .project-diagram { flex: 0 0 240px; }
-  .project-diagram svg { width: 100%; height: auto; background: var(--coquille); display: block; }
-
-  .project h3 { font-size: 19px; margin-bottom: 10px; }
-  .project.featured h3 { font-size: 26px; }
-  .project .role { color: var(--ardoise); font-size: 13px; margin-bottom: 2px; }
-  .project .role strong { color: var(--encre); font-weight: 600; }
-  .project .stack-line { color: var(--ardoise); font-size: 13px; margin-top: 14px; }
-  .project .stack-line strong { color: var(--encre); font-weight: 600; }
-  .project-link { display: inline-block; margin-top: 10px; font-size: 14px; }
-
-  .featured-shot { margin-top: 24px; }
-  .featured-shot img {
-    width: 100%;
-    display: block;
-    border: 1px solid var(--trait);
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .projects { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .15s ease, transform .15s ease;
   }
-  .featured-shot figcaption { color: var(--ardoise); font-size: 13px; margin-top: 8px; }
-
-  @media (max-width: 620px) {
-    .project-body { flex-direction: column; }
-    .project-diagram { flex-basis: auto; width: 100%; max-width: 280px; }
+  .card:hover { border-color: var(--accent-soft); transform: translateY(-2px); }
+  .card.featured { border-color: var(--accent-soft); background: linear-gradient(180deg, var(--surface-hi), var(--surface)); }
+  .card .tag-featured {
+    font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px;
   }
-
-  /* ---------- Small / client projects ---------- */
-  .projects-small { display: flex; gap: 32px; margin-top: 8px; flex-wrap: wrap; }
-  .project-small { flex: 1 1 280px; }
-  .project-small h3 { font-size: 15px; margin-bottom: 8px; }
-  .project-small p { font-size: 14px; color: var(--ardoise); }
-  .project-small img {
-    width: 100%;
-    display: block;
-    border: 1px solid var(--trait);
-    margin-top: 12px;
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { font-family: system-ui, -apple-system, sans-serif; color: var(--muted); font-size: 14px; line-height: 1.6; flex-grow: 1; }
+  .stack-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .stack-tags span {
+    font-size: 11px;
+    color: var(--sage);
+    border: 1px solid var(--rule);
+    padding: 3px 8px;
+    border-radius: 3px;
   }
+  .card .repo-link { font-size: 13px; margin-top: 4px; }
+  .card-shot { width: 100%; border-radius: 4px; border: 1px solid var(--rule); margin-top: 14px; display: block; }
 
   /* ---------- AI workflow ---------- */
-  #ia p { font-size: 15px; margin-top: 14px; }
-  #ia p:first-of-type { margin-top: 0; }
+  .ai-block {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 26px;
+  }
+  .ai-block p { font-family: system-ui, -apple-system, sans-serif; color: var(--text); font-size: 15px; line-height: 1.75; }
+  .ai-block p + p { margin-top: 14px; }
+  .ai-block .tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .ai-block .tool-row span {
+    font-size: 12px;
+    background: var(--surface-hi);
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 3px;
+  }
 
-  /* ---------- Footer / contact ---------- */
-  footer .links { margin-top: 18px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  /* ---------- Stack ---------- */
+  .stack-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+  .stack-groups h4 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
+  .stack-groups ul { list-style: none; }
+  .stack-groups li { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--text); padding: 3px 0; }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 46px 0 60px; text-align: center; }
+  footer p { color: var(--muted); font-size: 13px; }
+  footer .links { margin-top: 14px; display: flex; justify-content: center; gap: 20px; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .card { transition: none; }
   }
 </style>
 </head>
@@ -140,212 +191,178 @@
 
 <header>
   <div class="wrap">
-    <div class="identity">
-      <img src="assets/albert.jpg" alt="Portrait de Juan Roussille" width="84" height="84">
-      <div>
-        <h1>Juan Roussille</h1>
-        <div class="titre-pro">Titre Professionnel Développeur Web et Web Mobile</div>
-      </div>
-    </div>
-    <p class="lede">Je développe des outils d'automatisation et des systèmes sur mesure.</p>
-    <div class="header-links">
-      <a class="btn" href="mailto:ja.roussille@gmail.com">Me contacter</a>
-      <a class="plain" href="https://www.linkedin.com/in/juan-roussille/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="plain" href="https://github.com/rapprou" target="_blank" rel="noopener">GitHub</a>
-    </div>
+    <div class="brand"><strong>Juan Roussille</strong> · dev</div>
+    <nav>
+      <a href="#projets">Projets</a>
+      <a href="#ia">IA & code</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <img class="avatar" src="assets/albert.jpg" alt="Portrait de Juan Roussille" width="96" height="96">
+      <div>
+        <div class="prompt-line">whoami</div>
+        <h1>Je développe des outils d'automatisation et des systèmes sur mesure.</h1>
+        <div class="titre-pro">Titre Pro Développeur Web et Web Mobile</div>
+      </div>
+    </div>
+    <p class="lede">
+      Je construis des outils d'automatisation, des applications RAG et des API à partir de projets réels —
+      les miens, ceux de clients freelance, ou des problèmes que je rencontre au quotidien.
+      J'utilise Claude Code et Cursor comme partie intégrante de mon workflow, pas comme un raccourci.
+    </p>
+    <div class="links">
+      <a class="btn" href="#projets">Voir les projets</a>
+      <a class="btn ghost" href="https://github.com/rapprou" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
 <section id="projets">
   <div class="wrap">
+    <div class="eyebrow">selected work</div>
     <h2>Projets</h2>
 
-    <article class="project featured">
-      <div class="project-body">
-        <div class="project-text">
-          <h3>Mini RAG ESN</h3>
-          <p class="role"><strong>Problème :</strong> retrouver une information précise dans des documents internes dispersés, sans recherche en langage naturel.</p>
-          <p class="role"><strong>Ce que j'ai fait :</strong> un système documentaire interrogeable en langage naturel — indexation des documents, recherche vectorielle et génération de réponse via l'API Claude.</p>
-          <p class="stack-line"><strong>Stack :</strong> FastAPI, Python, Supabase, pgvector, Claude API</p>
-          <a class="project-link" href="https://github.com/rapprou/mini-rag-esn" target="_blank" rel="noopener">github.com/rapprou/mini-rag-esn</a>
+    <div class="projects">
+
+      <div class="card featured">
+        <div class="tag-featured">Projet principal</div>
+        <h3>Mini RAG ESN</h3>
+        <p>Système documentaire interrogeable en langage naturel : indexation de documents internes,
+        recherche vectorielle et génération de réponses via l'API Claude.</p>
+        <div class="stack-tags">
+          <span>FastAPI</span><span>Python</span><span>Supabase</span><span>pgvector</span><span>Claude API</span>
         </div>
-        <div class="project-diagram" aria-hidden="true">
-          <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-            <line x1="42" y1="40" x2="111" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <line x1="129" y1="40" x2="198" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <circle cx="36" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <circle cx="120" cy="40" r="9" fill="var(--prune)"/>
-            <circle cx="204" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <text x="36" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">entrée</text>
-            <text x="36" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Question</text>
-            <text x="120" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">traitement</text>
-            <text x="120" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Recherche vectorielle</text>
-            <text x="120" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">+ Claude</text>
-            <text x="204" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">résultat</text>
-            <text x="204" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Réponse</text>
-            <text x="204" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">sourcée</text>
-          </svg>
+        <a class="repo-link" href="https://github.com/rapprou/mini-rag-esn" target="_blank" rel="noopener">github.com/rapprou/mini-rag-esn ↗</a>
+        <img class="card-shot" src="assets/rag-demo-query.png" alt="Capture d'écran d'une requête dans la démo Mini RAG ESN">
+      </div>
+
+      <div class="card">
+        <h3>csv-controle</h3>
+        <p>Script qui repère les doublons et les champs manquants dans un fichier CSV.</p>
+        <div class="stack-tags">
+          <span>Python</span>
         </div>
       </div>
-      <figure class="featured-shot">
-        <img src="assets/rag-demo-query.png" alt="Capture d'écran d'une requête dans la démo Mini RAG ESN">
-        <figcaption>Démo : une question posée au système et sa réponse sourcée.</figcaption>
-      </figure>
-    </article>
 
-    <article class="project">
-      <div class="project-body">
-        <div class="project-text">
-          <h3>csv-controle</h3>
-          <p class="role"><strong>Problème :</strong> repérer à la main les doublons et les champs manquants dans un fichier CSV.</p>
-          <p class="role"><strong>Ce que j'ai fait :</strong> un script qui détecte automatiquement les doublons et les champs manquants dans un CSV.</p>
-          <p class="stack-line"><strong>Stack :</strong> Python</p>
-        </div>
-        <div class="project-diagram" aria-hidden="true">
-          <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-            <line x1="42" y1="40" x2="111" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <line x1="129" y1="40" x2="198" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <circle cx="36" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <circle cx="120" cy="40" r="9" fill="var(--prune)"/>
-            <circle cx="204" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <text x="36" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">entrée</text>
-            <text x="36" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Fichier CSV</text>
-            <text x="120" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">traitement</text>
-            <text x="120" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Détection doublons</text>
-            <text x="120" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">& champs vides</text>
-            <text x="204" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">résultat</text>
-            <text x="204" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Rapport</text>
-            <text x="204" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">d'anomalies</text>
-          </svg>
+      <div class="card">
+        <h3>Démo n8n — assistant de commande</h3>
+        <p>Assistant d'automatisation qui prend en charge la prise de commande par messagerie.</p>
+        <div class="stack-tags">
+          <span>n8n</span>
         </div>
       </div>
-    </article>
 
-    <article class="project">
-      <div class="project-body">
-        <div class="project-text">
-          <h3>Démo n8n — assistant de commande</h3>
-          <p class="role"><strong>Problème :</strong> prendre des commandes manuellement par messagerie.</p>
-          <p class="role"><strong>Ce que j'ai fait :</strong> un assistant d'automatisation qui prend en charge la prise de commande par messagerie.</p>
-          <p class="stack-line"><strong>Stack :</strong> n8n</p>
+      <div class="card">
+        <h3>ASIN Restriction Checker</h3>
+        <p>Outil qui interroge l'API SP-API d'Amazon pour vérifier en masse les restrictions de vente
+        sur des références produit, avant sourcing.</p>
+        <div class="stack-tags">
+          <span>Python</span><span>SP-API</span>
         </div>
-        <div class="project-diagram" aria-hidden="true">
-          <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-            <line x1="42" y1="40" x2="111" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <line x1="129" y1="40" x2="198" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <circle cx="36" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <circle cx="120" cy="40" r="9" fill="var(--prune)"/>
-            <circle cx="204" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <text x="36" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">entrée</text>
-            <text x="36" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Message</text>
-            <text x="36" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">client</text>
-            <text x="120" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">traitement</text>
-            <text x="120" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Workflow n8n</text>
-            <text x="204" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">résultat</text>
-            <text x="204" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Commande</text>
-            <text x="204" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">enregistrée</text>
-          </svg>
+        <a class="repo-link" href="https://github.com/rapprou/ASIN-Restriction-Checker" target="_blank" rel="noopener">github.com/rapprou/ASIN-Restriction-Checker ↗</a>
+      </div>
+
+      <div class="card">
+        <h3>bouton-sourcing</h3>
+        <p>Extension Chrome qui extrait l'EAN, le prix et le port d'une fiche produit — sans dépendance
+        ni appel réseau.</p>
+        <div class="stack-tags">
+          <span>JavaScript</span><span>Tests jsdom</span>
         </div>
       </div>
-    </article>
 
-    <article class="project">
-      <div class="project-body">
-        <div class="project-text">
-          <h3>ASIN Restriction Checker</h3>
-          <p class="role"><strong>Problème :</strong> vérifier une à une, avant sourcing, si des références Amazon sont soumises à restriction de vente.</p>
-          <p class="role"><strong>Ce que j'ai fait :</strong> un outil qui interroge l'API SP-API d'Amazon pour vérifier en masse les restrictions sur une liste de références.</p>
-          <p class="stack-line"><strong>Stack :</strong> Python, SP-API Amazon</p>
-          <a class="project-link" href="https://github.com/rapprou/ASIN-Restriction-Checker" target="_blank" rel="noopener">github.com/rapprou/ASIN-Restriction-Checker</a>
-        </div>
-        <div class="project-diagram" aria-hidden="true">
-          <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-            <line x1="42" y1="40" x2="111" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <line x1="129" y1="40" x2="198" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <circle cx="36" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <circle cx="120" cy="40" r="9" fill="var(--prune)"/>
-            <circle cx="204" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <text x="36" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">entrée</text>
-            <text x="36" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Liste</text>
-            <text x="36" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">d'ASIN</text>
-            <text x="120" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">traitement</text>
-            <text x="120" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Requêtes</text>
-            <text x="120" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">SP-API</text>
-            <text x="204" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">résultat</text>
-            <text x="204" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Statut</text>
-            <text x="204" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">par ASIN</text>
-          </svg>
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-body">
-        <div class="project-text">
-          <h3>bouton-sourcing</h3>
-          <p class="role"><strong>Problème :</strong> retrouver manuellement l'EAN, le prix et le port sur une fiche produit avant sourcing.</p>
-          <p class="role"><strong>Ce que j'ai fait :</strong> une extension Chrome qui extrait l'EAN, le prix et le port d'une fiche produit — sans dépendance ni appel réseau, testée avec jsdom.</p>
-          <p class="stack-line"><strong>Stack :</strong> JavaScript, tests jsdom</p>
-        </div>
-        <div class="project-diagram" aria-hidden="true">
-          <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-            <line x1="42" y1="40" x2="111" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <line x1="129" y1="40" x2="198" y2="40" stroke="var(--ardoise)" stroke-width="1.5"/>
-            <circle cx="36" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <circle cx="120" cy="40" r="9" fill="var(--prune)"/>
-            <circle cx="204" cy="40" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <text x="36" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">entrée</text>
-            <text x="36" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Fiche</text>
-            <text x="36" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">produit</text>
-            <text x="120" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">traitement</text>
-            <text x="120" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">Extraction</text>
-            <text x="120" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">DOM</text>
-            <text x="204" y="66" text-anchor="middle" font-size="10" fill="var(--ardoise)">résultat</text>
-            <text x="204" y="82" text-anchor="middle" font-size="12" fill="var(--encre)">EAN, prix,</text>
-            <text x="204" y="97" text-anchor="middle" font-size="12" fill="var(--encre)">port</text>
-          </svg>
-        </div>
-      </div>
-    </article>
-
-    <div class="projects-small">
-      <article class="project-small">
+      <div class="card">
         <h3>adoptavie.fr</h3>
         <p>Sécurisation et refonte d'un site WordPress.</p>
-        <img src="assets/adoptavie.png" alt="Capture d'écran du site adoptavie.fr">
-      </article>
-      <article class="project-small">
+        <div class="stack-tags">
+          <span>WordPress</span>
+        </div>
+        <img class="card-shot" src="assets/adoptavie.png" alt="Capture d'écran du site adoptavie.fr">
+      </div>
+
+      <div class="card">
         <h3>Optique Jassir</h3>
         <p>Site vitrine.</p>
-        <img src="assets/optica_jassir.jpg" alt="Capture d'écran du site Optique Jassir">
-      </article>
-    </div>
+        <img class="card-shot" src="assets/optica_jassir.jpg" alt="Capture d'écran du site Optique Jassir">
+      </div>
 
+    </div>
   </div>
 </section>
 
 <section id="ia">
   <div class="wrap">
+    <div class="eyebrow">workflow</div>
     <h2>Comment je travaille avec l'IA</h2>
-    <p>
-      Je code avec Claude Code et Cursor au quotidien, pas comme un raccourci mais comme un vrai
-      outil de travail : je décompose le problème, je cadre précisément ce que je veux
-      (architecture, contraintes, style de code), puis je relis et corrige ce qui est généré.
-    </p>
-    <p>
-      Sur Mini RAG ESN par exemple, l'IA m'a permis d'itérer vite sur le découpage des documents
-      et le réglage de la recherche vectorielle — mais chaque choix d'architecture reste un choix
-      que j'ai fait et que je peux expliquer.
-    </p>
+    <div class="ai-block">
+      <p>
+        Je code avec Claude Code et Cursor au quotidien, pas comme un raccourci mais comme un vrai outil de travail :
+        je décompose le problème, je cadre précisément ce que je veux (architecture, contraintes, style de code),
+        puis je relis et corrige ce qui est généré. Sur le projet Mini RAG ESN par exemple, l'IA m'a permis
+        d'itérer très vite sur le découpage des documents et le tuning de la recherche vectorielle — mais chaque
+        choix d'architecture (FastAPI + Supabase, chunking, prompt système) reste un choix que j'ai fait et que
+        je peux expliquer et remettre en cause.
+      </p>
+      <p>
+        Cette manière de travailler me permet de sortir des prototypes fonctionnels rapidement, tout en gardant
+        la capacité de comprendre, déboguer et faire évoluer le code produit — pas juste de l'accepter tel quel.
+      </p>
+      <div class="tool-row">
+        <span>Claude Code</span><span>Cursor</span><span>GitHub Copilot</span><span>ChatGPT</span>
+      </div>
+    </div>
   </div>
 </section>
-</main>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow">tech</div>
+    <h2>Stack</h2>
+    <div class="stack-groups">
+      <div>
+        <h4>Backend</h4>
+        <ul>
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>API REST</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Frontend</h4>
+        <ul>
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Next.js</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Data</h4>
+        <ul>
+          <li>PostgreSQL</li>
+          <li>Supabase</li>
+          <li>pgvector</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Automatisation</h4>
+        <ul>
+          <li>N8N</li>
+          <li>Intégrations tierces</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
-    <p>Disponible pour des missions freelance, Montpellier ou remote.</p>
+    <p>Disponible pour des missions freelance ou un poste en CDI/CDD — Montpellier ou remote.</p>
     <div class="links">
       <a href="mailto:ja.roussille@gmail.com">ja.roussille@gmail.com</a>
       <a href="https://www.linkedin.com/in/juan-roussille/" target="_blank" rel="noopener">LinkedIn</a>
