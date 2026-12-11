@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Juan Roussille — Développeur Python & IA générative</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
   :root {
     --bg: #11141B;
@@ -39,7 +39,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -51,7 +51,7 @@
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   h1, h2, h3 {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--text);
@@ -78,13 +78,24 @@
 
   /* ---------- Hero ---------- */
   .hero { padding: 70px 0 60px; }
-  .prompt-line { color: var(--sage); font-size: 14px; margin-bottom: 18px; }
-  .prompt-line::before { content: "$ "; color: var(--muted); }
-  .hero h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.15; max-width: 760px; }
-  .hero-top { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-  .avatar { width: 88px; height: 88px; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); }
-  .titre-pro { margin-top: 8px; color: var(--muted); font-size: 13px; }
-  .hero p.lede { margin-top: 22px; max-width: 620px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+  .hero .wrap { max-width: 1200px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--rule); background: var(--surface);
+    border-radius: 999px; padding: 9px 16px;
+    font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE80; }
+  .titre-pro { margin-top: 26px; color: var(--muted); font-size: 13px; }
+  .hero h1 { margin-top: 14px; font-size: clamp(36px, 5.6vw, 62px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lede { margin-top: 24px; max-width: 560px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+  .hero p.lede strong { color: var(--text); }
+  .hero-visual .winframe { margin-top: 0; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+  .hero-visual .winframe pre.term { border-top: 1px solid var(--rule); background: var(--bg); }
+  .hero-visual figcaption { margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center; }
   .hero .links { margin-top: 28px; display: flex; gap: 18px; flex-wrap: wrap; }
   .btn {
     display: inline-block;
@@ -94,7 +105,7 @@
     font-size: 13px;
     border-radius: 3px;
     transition: background .15s ease, color .15s ease;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
   }
   .btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
   .btn.ghost { border-color: var(--rule); color: var(--muted); }
@@ -112,7 +123,7 @@
     overflow: hidden;
   }
   .stat { background: var(--surface); padding: 18px 16px; }
-  .stat .num { font-family: 'Fraunces', serif; font-size: 26px; color: var(--accent); }
+  .stat .num { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 26px; color: var(--accent); }
   .stat .label { margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.4; }
   @media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } }
 
@@ -136,7 +147,7 @@
     gap: 24px;
   }
   @media (max-width: 680px) { .case-facts { grid-template-columns: 1fr; } }
-  .case-facts h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--sage); margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+  .case-facts h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--sage); margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace; }
   .case-facts p { color: var(--text); font-size: 14.5px; line-height: 1.7; }
 
   /* ---------- Architecture diagram ---------- */
@@ -206,7 +217,7 @@
     line-height: 1.7;
     color: var(--text);
     overflow-x: auto;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
   }
   .winframe .c-muted { color: var(--muted); }
   .winframe .c-sage { color: var(--sage); }
@@ -214,7 +225,7 @@
 
   /* ---------- Stack by domain (case study) ---------- */
   .case-stack { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
-  .case-stack h4 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+  .case-stack h4 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace; }
   .case-stack p { font-size: 14px; color: var(--text); }
 
   .case-shot { margin-top: 36px; }
@@ -335,23 +346,46 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="hero-top">
-      <img class="avatar" src="assets/albert.jpg" alt="Portrait de Juan Roussille" width="88" height="88">
-      <div>
-        <div class="prompt-line">whoami</div>
-        <h1>Je développe des outils d'automatisation et des systèmes sur mesure.</h1>
-        <div class="titre-pro">Titre Pro Développeur Web et Web Mobile</div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="pill">Ouvert à un CDI ou une alternance · Montpellier</div>
+        <div class="titre-pro">Juan Roussille · Titre Pro Développeur Web et Web Mobile</div>
+        <h1>Je développe des <em>outils d'automatisation</em> et des systèmes sur mesure.</h1>
+        <p class="lede">
+          Ouvert à un CDI ou une alternance à Montpellier. J'utilise Cursor, Copilot et VS Code
+          comme partie intégrante de mon workflow, pas comme un raccourci — chaque projet ci-dessous est
+          un vrai dépôt, avec ses vrais tests.
+        </p>
+        <div class="links">
+          <a class="btn" href="#projets">Étude de cas</a>
+          <a class="btn ghost" href="mailto:ja.roussille@gmail.com">Me contacter</a>
+          <a class="btn ghost" href="https://github.com/rapprou" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
       </div>
-    </div>
-    <p class="lede">
-      Disponible pour des missions freelance, Montpellier ou remote. J'utilise Claude Code et Cursor
-      comme partie intégrante de mon workflow, pas comme un raccourci — chaque projet ci-dessous est
-      un vrai dépôt, avec ses vrais tests.
-    </p>
-    <div class="links">
-      <a class="btn" href="#projets">Étude de cas</a>
-      <a class="btn ghost" href="mailto:ja.roussille@gmail.com">Me contacter</a>
-      <a class="btn ghost" href="https://github.com/rapprou" target="_blank" rel="noopener">GitHub ↗</a>
+      <figure class="hero-visual">
+        <div class="winframe">
+          <div class="winframe-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="filename">mini-rag-esn / app/services/retriever.py</span>
+          </div>
+          <pre><span class="c-muted"># recherche par similarité cosinus, repli sur l'API Supabase si DATABASE_URL absent</span>
+cur.execute(
+    <span class="c-sage">"""</span>
+    <span class="c-sage">SELECT id, content, document_id,</span>
+    <span class="c-sage">       1 - (embedding &lt;=&gt; %s::vector) AS similarity</span>
+    <span class="c-sage">FROM chunks</span>
+    <span class="c-sage">ORDER BY embedding &lt;=&gt; %s::vector</span>
+    <span class="c-sage">LIMIT %s</span>
+    <span class="c-sage">"""</span>,
+    (embedding_str, embedding_str, top_k),
+)</pre>
+          <pre class="term"><span class="c-muted">$</span> npm test <span class="c-muted">· bouton-sourcing</span>
+<span class="c-sage"># tests 174</span>
+<span class="c-sage"># pass 174</span>
+# fail 0</pre>
+        </div>
+        <figcaption>Extrait réel de Mini RAG ESN, et la sortie réelle des tests de bouton-sourcing</figcaption>
+      </figure>
     </div>
 
     <div class="stats">
@@ -447,7 +481,7 @@ cur.execute(
       </div>
       <div class="decision-item">
         <div class="lead">Deux fournisseurs IA, chacun sur sa tâche</div>
-        <div class="detail">Embeddings OpenAI (<code>text-embedding-3-small</code>, 1536d) pour la recherche, génération confiée à Claude.</div>
+        <div class="detail">Embeddings OpenAI (<code>text-embedding-3-small</code>, 1536d) pour la recherche, génération confiée à Claude. Le générateur est un service isolé : l'architecture permet de le remplacer par un modèle privé si une entreprise l'exige (non implémenté à ce jour).</div>
       </div>
       <div class="decision-item">
         <div class="lead">Prompt système contraint</div>
@@ -643,7 +677,7 @@ elif resp.status_code == <span class="c-accent">429</span>:
     <div class="method-grid">
       <div class="method-step">
         <h3>Cadrer</h3>
-        <p>Je décompose le problème et je précise architecture, contraintes et style de code avant de lancer Claude Code ou Cursor.</p>
+        <p>Je décompose le problème et je précise architecture, contraintes et style de code avant de lancer Copilot, Cursor ou VS Code.</p>
       </div>
       <div class="method-step">
         <h3>Construire par étapes</h3>
@@ -659,7 +693,7 @@ elif resp.status_code == <span class="c-accent">429</span>:
       </div>
     </div>
     <div class="tool-row">
-      <span>Claude Code</span><span>Cursor</span>
+      <span>VS Code</span><span>Copilot</span><span>Cursor</span>
     </div>
   </div>
 </section>
