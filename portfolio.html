@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan Roussille — Développeur Python & IA générative</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #11141B;
+    --surface: #191D27;
+    --surface-hi: #212636;
+    --text: #E9E7DE;
+    --muted: #8D93A3;
+    --accent: #D9A441;
+    --accent-soft: #4B4325;
+    --sage: #7C9885;
+    --rule: #2A2F3D;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-size: 15px; color: var(--muted); }
+  .brand strong { color: var(--text); }
+  nav a {
+    color: var(--muted);
+    margin-left: 22px;
+    font-size: 14px;
+  }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 90px 0 70px; }
+  .prompt-line {
+    color: var(--sage);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .prompt-line::before { content: "$ "; color: var(--muted); }
+  .hero h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.12;
+    max-width: 720px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p.lede {
+    margin-top: 22px;
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+  }
+  .hero .links { margin-top: 30px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 10px 18px;
+    font-size: 13px;
+    border-radius: 3px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+  .btn.ghost { border-color: var(--rule); color: var(--muted); }
+  .btn.ghost:hover { border-color: var(--muted); background: transparent; color: var(--text); }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 64px 0; border-top: 1px solid var(--rule); }
+  .eyebrow {
+    font-size: 12px;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 10px;
+  }
+  section h2 { font-size: 26px; margin-bottom: 34px; }
+
+  /* ---------- Changelog (journey) ---------- */
+  .commit {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .commit:last-child { border-bottom: none; }
+  .commit .hash { color: var(--sage); font-size: 13px; }
+  .commit .msg { font-family: system-ui, -apple-system, sans-serif; color: var(--text); font-size: 15px; }
+  .commit .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+  /* ---------- Projects ---------- */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .projects { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover { border-color: var(--accent-soft); transform: translateY(-2px); }
+  .card.featured { border-color: var(--accent-soft); background: linear-gradient(180deg, var(--surface-hi), var(--surface)); }
+  .card .tag-featured {
+    font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px;
+  }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { font-family: system-ui, -apple-system, sans-serif; color: var(--muted); font-size: 14px; line-height: 1.6; flex-grow: 1; }
+  .stack-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .stack-tags span {
+    font-size: 11px;
+    color: var(--sage);
+    border: 1px solid var(--rule);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .card .repo-link { font-size: 13px; margin-top: 4px; }
+
+  /* ---------- AI workflow ---------- */
+  .ai-block {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 26px;
+  }
+  .ai-block p { font-family: system-ui, -apple-system, sans-serif; color: var(--text); font-size: 15px; line-height: 1.75; }
+  .ai-block p + p { margin-top: 14px; }
+  .ai-block .tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .ai-block .tool-row span {
+    font-size: 12px;
+    background: var(--surface-hi);
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 3px;
+  }
+
+  /* ---------- Stack ---------- */
+  .stack-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+  .stack-groups h4 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
+  .stack-groups ul { list-style: none; }
+  .stack-groups li { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--text); padding: 3px 0; }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 46px 0 60px; text-align: center; }
+  footer p { color: var(--muted); font-size: 13px; }
+  footer .links { margin-top: 14px; display: flex; justify-content: center; gap: 20px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><strong>Juan Roussille</strong> · dev</div>
+    <nav>
+      <a href="#projets">Projets</a>
+      <a href="#ia">IA & code</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="prompt-line">whoami</div>
+    <h1>Développeur <span class="accent">Python & IA générative</span>, basé à Montpellier.</h1>
+    <p class="lede">
+      Je construis des outils d'automatisation, des applications RAG et des API à partir de projets réels —
+      les miens, ceux de clients freelance, ou des problèmes que je rencontre au quotidien.
+      J'utilise Claude Code et Cursor comme partie intégrante de mon workflow, pas comme un raccourci.
+    </p>
+    <div class="links">
+      <a class="btn" href="#projets">Voir les projets</a>
+      <a class="btn ghost" href="https://github.com/rapprou" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="eyebrow">git log --oneline</div>
+    <h2>Parcours</h2>
+
+    <div class="commit">
+      <div class="hash">2026</div>
+      <div>
+        <div class="msg">Automatisation & IA générative en freelance — Python, FastAPI, RAG, N8N</div>
+        <div class="meta">Projets clients + outils internes pour l'e-commerce</div>
+      </div>
+    </div>
+    <div class="commit">
+      <div class="hash">2022</div>
+      <div>
+        <div class="msg">Titre Professionnel Développeur Web et Web Mobile — Bac+2</div>
+        <div class="meta">Front-end, back-end, bases de données, méthodo agile</div>
+      </div>
+    </div>
+    <div class="commit">
+      <div class="hash">2009–21</div>
+      <div>
+        <div class="msg">5 ans en réception d'hôtel, accueil et gestion multilingue</div>
+        <div class="meta">Rigueur, autonomie, gestion de situations complexes — avant le code</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="eyebrow">selected work</div>
+    <h2>Projets</h2>
+
+    <div class="projects">
+
+      <div class="card featured">
+        <div class="tag-featured">Projet principal</div>
+        <h3>Mini RAG ESN</h3>
+        <p>Système documentaire interrogeable en langage naturel : indexation de documents internes,
+        recherche vectorielle et génération de réponses via l'API Claude.</p>
+        <div class="stack-tags">
+          <span>FastAPI</span><span>Python</span><span>Supabase</span><span>pgvector</span><span>Claude API</span>
+        </div>
+        <a class="repo-link" href="https://github.com/rapprou/mini-rag-esn" target="_blank" rel="noopener">github.com/rapprou/mini-rag-esn ↗</a>
+      </div>
+
+      <div class="card">
+        <h3>Comparateur outillage & bricolage</h3>
+        <p>Site d'affiliation qui compare les prix d'outils de bricolage (perceuses, visseuses, meuleuses)
+        entre plusieurs marchands pour aider à trouver le meilleur prix.</p>
+        <div class="stack-tags">
+          <span>Next.js</span><span>Tailwind CSS</span>
+        </div>
+        <a class="repo-link" href="https://github.com/rapprou/site-bricolage-electroutil" target="_blank" rel="noopener">github.com/rapprou/site-bricolage-electroutil ↗</a>
+      </div>
+
+      <div class="card">
+        <h3>ASIN Restriction Checker</h3>
+        <p>Outil qui interroge l'API SP-API d'Amazon pour vérifier en masse les restrictions de vente
+        sur des références produit, avant sourcing.</p>
+        <div class="stack-tags">
+          <span>Python</span><span>SP-API</span>
+        </div>
+        <a class="repo-link" href="https://github.com/rapprou/ASIN-Restriction-Checker" target="_blank" rel="noopener">github.com/rapprou/ASIN-Restriction-Checker ↗</a>
+      </div>
+
+      <div class="card">
+        <h3>Job Hunter</h3>
+        <p>Outil personnel pour centraliser et trier des offres d'emploi issues de plusieurs sources,
+        et suivre l'avancement des candidatures.</p>
+        <div class="stack-tags">
+          <span>Python</span><span>Automatisation</span>
+        </div>
+        <a class="repo-link" href="https://github.com/rapprou/job-hunter" target="_blank" rel="noopener">github.com/rapprou/job-hunter ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="wrap">
+    <div class="eyebrow">workflow</div>
+    <h2>Comment je travaille avec l'IA</h2>
+    <div class="ai-block">
+      <p>
+        Je code avec Claude Code et Cursor au quotidien, pas comme un raccourci mais comme un vrai outil de travail :
+        je décompose le problème, je cadre précisément ce que je veux (architecture, contraintes, style de code),
+        puis je relis et corrige ce qui est généré. Sur le projet Mini RAG ESN par exemple, l'IA m'a permis
+        d'itérer très vite sur le découpage des documents et le tuning de la recherche vectorielle — mais chaque
+        choix d'architecture (FastAPI + Supabase, chunking, prompt système) reste un choix que j'ai fait et que
+        je peux expliquer et remettre en cause.
+      </p>
+      <p>
+        Cette manière de travailler me permet de sortir des prototypes fonctionnels rapidement, tout en gardant
+        la capacité de comprendre, déboguer et faire évoluer le code produit — pas juste de l'accepter tel quel.
+      </p>
+      <div class="tool-row">
+        <span>Claude Code</span><span>Cursor</span><span>GitHub Copilot</span><span>ChatGPT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow">tech</div>
+    <h2>Stack</h2>
+    <div class="stack-groups">
+      <div>
+        <h4>Backend</h4>
+        <ul>
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>API REST</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Frontend</h4>
+        <ul>
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Next.js</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Data</h4>
+        <ul>
+          <li>PostgreSQL</li>
+          <li>Supabase</li>
+          <li>pgvector</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Automatisation</h4>
+        <ul>
+          <li>N8N</li>
+          <li>Intégrations tierces</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p>Disponible pour des missions freelance ou un poste en CDI/CDD — Montpellier ou remote.</p>
+    <div class="links">
+      <a href="mailto:ja.roussille@gmail.com">ja.roussille@gmail.com</a>
+      <a href="https://www.linkedin.com/in/juan-roussille/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rapprou" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
